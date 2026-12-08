@@ -1,0 +1,46 @@
+{
+    "project": "Customer Churn Prediction",
+    "dataset": "IBM Telco Customer Churn sample dataset",
+    "rows_after_cleaning": 7043,
+    "columns_after_cleaning": 24,
+    "target_column": "Churn_Flag",
+    "target_mapping": {
+        "No": 0,
+        "Yes": 1
+    },
+    "numeric_features_normalised": [
+        "SeniorCitizen",
+        "tenure",
+        "MonthlyCharges",
+        "TotalCharges"
+    ],
+    "categorical_features_before_encoding": [
+        "gender",
+        "Partner",
+        "Dependents",
+        "PhoneService",
+        "MultipleLines",
+        "InternetService",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+        "Contract",
+        "PaperlessBilling",
+        "PaymentMethod"
+    ],
+    "encoded_feature_count": 30,
+    "missing_values_remaining": 0,
+    "activities_covered": [
+        "1.1 Business Understanding",
+        "1.2 Data Ingestion",
+        "1.3 Data Pre-processing",
+        "1.4 EDA"
+    ],
+    "activities_not_covered": [
+        "1.5 DataOps scheduling/logging/cloud dashboard",
+        "Part 2 API access/testing"
+    ]
+}
