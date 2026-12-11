@@ -1,0 +1,43 @@
+cd BITS_ML_Project/ConAI/varun_conversational_ai_part
+
+
+python -c '
+from conversation import process_message
+
+session_id = None
+message = input("You: ")
+
+while True:
+    result = process_message(session_id, message)
+    session_id = result["session_id"]
+    print("Bot:", result["reply"])
+
+    if result["status"] != "collecting":
+        break
+
+    message = input("You: ")
+'
+
+
+Example :
+You: I want to submit an expense claim
+Bot: What is the expense category? For example: travel, food, accommodation, office supplies or communication.
+You: travel
+Bot: What is the expense amount in INR? For example: ₹1,250.
+You: 4000
+Bot: What was the expense date? Please use DD-MM-YYYY.
+You: 12-12-2026
+Bot: Please provide a short description or purpose of this expense.
+You: client visit
+Bot: Please provide a short description or purpose of this expense.
+You: client
+Bot: Please provide a short description or purpose of this expense.
+You: Purpose: client visit
+Bot: Do you have the receipt? Please answer Yes or No.
+You: yes
+Bot: All required details have been collected. The claim is ready for expense-policy validation. Here are the details collected so far:
+- Category: travel
+- Amount: 4000.0
+- Date: 2026-12-12
+- Description: client visit
+- Receipt attached: Yes

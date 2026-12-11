@@ -1,0 +1,34 @@
+Narration
+script-1
+“This script collects the information needed to prepare an expense claim. It keeps each conversation under a session ID and asks for any required details that are missing: category, amount, date, description, and whether a receipt is attached.
+
+I’ll start a claim and provide the requested details one at a time. The script parses those responses, then reports when it has collected everything. It doesn’t submit the claim or check expense policy by itself. Without an external validator, the completed claim is marked ready_for_validation.
+
+The session data is kept in memory, so it lasts only while this Python process is running. It isn’t saved to a database or file.”
+
+
+script-2
+“Hello. In this video, I’ll explain the expense-claim conversation script and demonstrate how it collects the information for a claim.
+
+The script is implemented in conversation.py. Its main job is to manage a conversation and gather five required details: the expense category, amount, date, description, and whether a receipt is attached. It doesn’t provide a graphical interface by itself, so I’ll run it from the terminal with a small interactive Python loop.
+
+When the conversation starts, the script creates a session ID. This ID identifies the claim as we continue sending messages, so the information from each answer is added to the same claim. The script recognizes common category terms, INR amounts, and supported date formats. For the description, I’ll use a label such as ‘Purpose,’ which helps the script identify that field.
+
+[Run the interactive demo and enter each response as prompted]
+
+I’ll start by saying I want to submit an expense claim. The script asks for the category, then the amount, date, description, and receipt status. I’ll enter travel, 2,500 rupees, the date, ‘Purpose: client visit,’ and yes.
+
+After each response, the script checks which required field is still missing and asks for it. Once all five fields are present, it returns the completed claim summary and a status. Here, the status is ready_for_validation. That means all the information has been collected, but the claim has not been submitted or checked against expense policy.
+
+The script also supports asking to show the collected details, correcting certain fields, or cancelling to reset the claim. One important limitation is that session data is kept only in memory. It is not stored in a database or file, so it will be lost when the Python process stops. An external validator can be connected, but one is not configured in this demonstration.
+
+That concludes the expense-claim collection demo.”
+
+Note: The short description should be entered as Purpose: client visit; plain client visit may not be recognized by the current parser.
+
+Demo
+From the varun_conversational_ai_part folder, run:
+
+Enter these responses as prompted:
+
+The description should include the Purpose: label; a short response like client visit alone may not be recognized. The final status should be ready_for_validation.
